@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الخريطة الرسمية لفريق فيصل الصوفي - منصة شاملة للخدمات</title>
+    <meta name="description" content="منصة شاملة لجميع الخدمات التعليمية والتصميمية من فريق فيصل الصوفي">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            direction: rtl;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .main-content {
+            padding: 40px;
+        }
+
+        .service-selector {
+            margin-bottom: 30px;
+        }
+
+        .service-selector label {
+            display: block;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .dropdown {
+            position: relative;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .dropdown select {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 1.1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            background: white;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+            background-position: left 12px center;
+            background-repeat: no-repeat;
+            background-size: 16px;
+            padding-left: 45px;
+        }
+
+        .dropdown select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .dropdown select:hover {
+            border-color: #667eea;
+        }
+
+        #subServiceSelectorContainer {
+            display: none;
+            margin-top: 20px;
+        }
+
+        .content-display {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+            border: 1px solid #e9ecef;
+            min-height: 200px;
+            transition: all 0.3s ease;
+            display: none;
+        }
+
+        .content-display.active {
+            display: block;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .service-info h3 {
+            color: #2c3e50;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .service-description {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+
+        .service-description p {
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        .request-message {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.2);
+        }
+
+        .request-message h4 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .request-message h4::before {
+            content: "📝";
+            margin-left: 10px;
+            font-size: 1.5rem;
+        }
+
+        .request-message p {
+            line-height: 1.7;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 8px;
+            word-break: break-word;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .service-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #28a745;
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .service-link:hover {
+            background: #218838;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(40, 167, 69, 0.4);
+        }
+
+        .service-link::before {
+            content: "🔗";
+            font-size: 1.2rem;
+        }
+
+        .copy-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #17a2b8;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(23, 162, 184, 0.3);
+        }
+
+        .copy-button:hover {
+            background: #138496;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(23, 162, 184, 0.4);
+        }
+
+        .copy-button::before {
+            content: "📋";
+            font-size: 1.2rem;
+        }
+
+        .copy-button.copied {
+            background: #28a745;
+        }
+
+        .copy-button.copied::before {
+            content: "✅";
+        }
+
+        .default-message {
+            text-align: center;
+            color: #6c757d;
+            font-size: 1.2rem;
+            padding: 40px;
+        }
+
+        .default-message::before {
+            content: "👋";
+            display: block;
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+        }
+
+        .link-display {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            border: 1px solid #e0e0e0;
+            word-break: break-all;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            color: #0066cc;
+        }
+
+        .link-display-label {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .copy-link-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+        }
+
+        .copy-link-button:hover {
+            background: #0056b3;
+            transform: translateY(-1px);
+        }
+
+        .copy-link-button::before {
+            content: "🔗";
+            font-size: 1.1rem;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .header p {
+                font-size: 1rem;
+            }
+            
+            .main-content {
+                padding: 20px;
+            }
+            
+            .dropdown select {
+                font-size: 1rem;
+                padding: 12px 15px;
+                padding-left: 40px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .service-link,
+            .copy-button,
+            .copy-link-button {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🎯 الخريطة الرسمية لفريق فيصل الصوفي</h1>
+            <p>منصة شاملة لجميع الخدمات التعليمية والتصميمية</p>
+        </header>
+
+        <main class="main-content">
+            <div class="service-selector">
+                <label for="serviceSelect">⭐ اختر الخدمة الرئيسية:</label>
+                <div class="dropdown">
+                    <select id="serviceSelect" onchange="showServiceInfo()">
+                        <option value="">-- اختر خدمة --</option>
+                        <option value="forms-reports">نماذج وتقارير توثيق</option>
+                        <option value="weekly-plans">الخطة الأسبوعية</option>
+                        <option value="achievement-reports">تقرير إنجاز المعلم اليومي والأسبوعي</option>
+                        <option value="calendars">التقاويم الدراسية وتوزيع الأسابيع</option>
+                        <option value="professional-community">شواهد التفاعل مع المجتمع المهني</option>
+                        <option value="communications">تقارير التواصل مع أولياء الأمور</option>
+                        <option value="plans">خطط علاجية وإثرائية</option>
+                        <option value="questionnaires">استبيانات أنماط التعلم</option>
+                        <option value="appreciation-certificate">شهادات شكر وتقدير</option>
+                        <option value="other-certificates">شهادات متنوعة</option>
+                        <option value="resumes">سيرة ذاتية</option>
+                        <option value="signs">لوحات وبنرات</option>
+                        <option value="wedding-invitations">بطاقات دعوة زواج</option>
+                        <option value="greeting-cards">بطاقات تهنئة الأعياد</option>
+                        <option value="social-media-status">حالات وستوريات (تهنئة - دعوة)</option>
+                        <option value="baby-besharahs">بشارة مواليد</option>
+                        <option value="marriage-contracts">تهنئة عقد قران</option>
+                    </select>
+                </div>
+                
+                <div id="subServiceSelectorContainer" class="dropdown" style="display: none;">
+                    <label for="subServiceSelect">⭐ اختر نوع الشهادة:</label>
+                    <select id="subServiceSelect" onchange="showSubServiceInfo()">
+                        <option value="">-- اختر نوع --</option>
+                        <option value="graduation-certificate">شهادة تخرج</option>
+                        <option value="course-certificate">شهادة حضور دورة</option>
+                        <option value="excellence-certificate">شهادة تفوق</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="contentDisplay" class="content-display">
+                <div class="default-message">
+                    مرحباً بك في منصة فريق فيصل الصوفي<br>
+                    يرجى اختيار الخدمة المطلوبة من القائمة أعلاه
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2025 فريق فيصل الصوفي - جميع الحقوق محفوظة | تم التحديث: يناير 2025</p>
+        </footer>
+    </div>
+
+    <script>
+        const serviceData = {
+            "forms-reports": {
+                title: "نماذج وتقارير توثيق",
+                description: "مجموعة شاملة من النماذج والتقارير الجاهزة لتوثيق فعالية أو برنامج أو تطبيق درس تعليمي.",
+                message: "للبدء في إعداد نموذج أو تقرير التوثيق، يرجى تزويدي بالمعلومات التالية: نوع الفعالية أو البرنامج، التاريخ، أسماء المشاركين، الأهداف، وأي تفاصيل أخرى ترغب في إضافتها.",
+                link: "https://edu-forms.com/forms-and-reports"
+            },
+            "weekly-plans": {
+                title: "الخطة الأسبوعية",
+                description: "قم بإنشاء خطتك الأسبوعية لمادة واحدة أو جميع مواد الجدول بطريقة سهلة ومميزة من خلال هاتفك الجوال وقم بإرسالها مباشرة إلى طلابك أو أولياء الأمور.",
+                message: "لتصميم الخطة الأسبوعية، أحتاج إلى معرفة: اسم المادة، قائمة الدروس أو المهام لكل يوم، وأي ملاحظات أو تعليمات إضافية للطلاب.",
+                link: "https://edu-forms.com/weekly-plans"
+            },
+            "achievement-reports": {
+                title: "تقرير إنجاز المعلم اليومي والأسبوعي",
+                description: "قم بإنشاء تقارير الإنجاز اليومية والأسبوعية بطريقة سهلة ومميزة.",
+                message: "لإعداد تقرير الإنجاز، يرجى تحديد: الفترة الزمنية للتقرير (يومي/أسبوعي)، المهام المنجزة، أبرز التحديات، والخطط المستقبلية.",
+                link: "https://edu-forms.com/achievement-reports"
+            },
+            "calendars": {
+                title: "التقاويم الدراسية وتوزيع الأسابيع",
+                description: "للتقاويم الدراسية وتوزيع أسابيع ومهام العام الدراسي.",
+                message: "لتصميم التقويم الدراسي، يرجى تزويدي ببداية ونهاية العام الدراسي، قائمة العطلات الرسمية، وتوزيع الأسابيع الدراسية.",
+                link: "https://edu-forms.com/calendars"
+            },
+            "professional-community": {
+                title: "شواهد التفاعل مع المجتمع المهني",
+                description: "جميع ما يخص عنصر التفاعل مع المجتمع المهني.",
+                message: "لتوثيق شاهد التفاعل، يرجى وصف النشاط أو الفعالية، تاريخها، والجهة المشاركة.",
+                link: "https://edu-forms.com/professional-learning-community"
+            },
+            "communications": {
+                title: "تقارير التواصل مع أولياء الأمور",
+                description: "نماذج وتقارير مجانية وجاهزة لتوثيق التواصل مع أولياء الأمور.",
+                message: "لإعداد تقرير التواصل، يرجى تحديد: اسم الطالب، تاريخ التواصل، ملخص لموضوع التواصل، والنتائج أو التوصيات.",
+                link: "https://edu-forms.com/communications"
+            },
+            "plans": {
+                title: "خطط علاجية وإثرائية",
+                description: "خطط علاجية وإثرائية مجانية وجاهزة لمساعدة الطلاب على التحسن والتميز في الدراسة.",
+                message: "لتصميم الخطة العلاجية أو الإثرائية، أحتاج إلى معرفة: المادة الدراسية، المهارات المستهدفة، والأنشطة المقترحة.",
+                link: "https://edu-forms.com/plans"
+            },
+            "questionnaires": {
+                title: "استبيانات أنماط التعلم",
+                description: "استبيانات تعليمية مجانية وجاهزة لتحديد أنماط التعلم وتقييم الطلاب.",
+                message: "لإعداد استبيان أنماط التعلم، يرجى تحديد الفئة العمرية للطلاب والمحاور التي ترغب في قياسها.",
+                link: "https://edu-forms.com/questionnaires"
+            },
+            "appreciation-certificate": {
+                title: "شهادات شكر وتقدير",
+                description: "إنشاء وتخصيص شهادات الشكر والتقدير مع إمكانية تحرير وإضافة جميع البيانات الخاصة بك، بطريقة سهلة واحترافية.",
+                message: "لتصميم شهادة الشكر والتقدير، يرجى تزويدي بـ: اسم الشخص المكرم، سبب التكريم، تاريخ التكريم، وأي شعار أو توقيع ترغب في إضافته.",
+                link: "https://edu-forms.com/appreciation-certificate"
+            },
+            "other-certificates": {
+                title: "شهادات متنوعة",
+                description: "اختر نوع الشهادة المطلوبة من القائمة الفرعية لعرض التفاصيل.",
+            },
+            "graduation-certificate": {
+                title: "شهادة تخرج",
+                description: "تصميم شهادات تخرج مخصصة للاحتفال بإنجازات الخريجين.",
+                message: "لتصميم شهادة التخرج، يرجى تزويدي بـ: اسم الخريج، اسم المؤسسة التعليمية، التخصص، تاريخ التخرج، وأي تواقيع أو شعارات مطلوبة.",
+                link: "https://edu-forms.com/other-certificates/graduation"
+            },
+            "course-certificate": {
+                title: "شهادة حضور دورة",
+                description: "إصدار شهادات لإثبات حضور وإتمام الدورات التدريبية وورش العمل.",
+                message: "لتصميم شهادة حضور الدورة، أحتاج إلى: اسم المشارك، عنوان الدورة، عدد الساعات، تاريخ الانعقاد، واسم المدرب أو الجهة المنظمة.",
+                link: "https://edu-forms.com/other-certificates/course"
+            },
+            "excellence-certificate": {
+                title: "شهادة تفوق",
+                description: "تصميم شهادات تفوق للطلاب المتميزين أكاديمياً أو في الأنشطة المختلفة.",
+                message: "لتصميم شهادة التفوق، يرجى تحديد: اسم الطالب، مجال التفوق (مثال: تفوق دراسي، مشاركة فعالة)، العام الدراسي، واسم المعلم أو مدير المدرسة.",
+                link: "https://edu-forms.com/other-certificates/excellence"
+            },
+            "resumes": {
+                title: "سيرة ذاتية",
+                description: "مجموعة تصاميم مميزة للسيرة الذاتية جاهزة للطباعة. سيرة ذاتية بنظام ATS عربي وإنجليزي.",
+                message: "لإنشاء السيرة الذاتية، أحتاج إلى: معلوماتك الشخصية، الخبرات العملية، المؤهلات العلمية، المهارات، وأي معلومات إضافية ترغب في ذكرها.",
+                link: "https://edu-forms.com/resumes"
+            },
+            "signs": {
+                title: "لوحات وبنرات",
+                description: "لوحات وعلامات إرشادية مجانية وجاهزة للبيئة التعليمية والامتحانات.",
+                message: "لتصميم اللوحة أو البنر، يرجى تحديد: المقاسات المطلوبة، النص المراد كتابته، وأي صور أو شعارات ترغب في استخدامها.",
+                link: "https://edu-forms.com/signs"
+            },
+            "wedding-invitations": {
+                title: "بطاقات دعوة زواج",
+                description: "بطاقات دعوة زواج جاهزة للتعديل، كروت دعوة زواج فارغة.",
+                message: "لتصميم بطاقة دعوة الزواج، يرجى تزويدي بـ: أسماء العروسين، تاريخ ومكان الحفل، وأي عبارات أو تفاصيل أخرى ترغب في إضافتها.",
+                link: "https://edu-forms.com/wedding-invitations"
+            },
+            "greeting-cards": {
+                title: "بطاقات تهنئة الأعياد",
+                description: "بطاقات تهنئة برمضان، بطاقات تهنئة عيد الأضحى، بطاقات تهنئة عيد الفطر، بطاقات تهنئة فارغة، كتابة بطاقات تهنئة بالعيد.",
+                message: "لتصميم بطاقة التهنئة، يرجى تحديد المناسبة (رمضان، عيد الفطر، ...)، اسم المرسل إليه، ونص التهنئة.",
+                link: "https://edu-forms.com/greeting-cards"
+            },
+            "social-media-status": {
+                title: "حالات وستوريات (تهنئة - دعوة)",
+                description: "صور وتصاميم مجانية وجاهزة للنشر على مواقع التواصل الاجتماعي للمناسبات المختلفة.",
+                message: "لتصميم الحالة أو الستوري، يرجى تحديد المناسبة، النص المراد عرضه، وأي تفضيلات في التصميم.",
+                link: "https://edu-forms.com/social-media-status"
+            },
+            "baby-besharahs": {
+                title: "بشارة مواليد",
+                description: "بشارة مولود، بطاقات تهنئة مولودة، بطاقات تهنئة مولود فارغة، تصميم بشارة مولود.",
+                message: "لتصميم بشارة المولود، يرجى تزويدي بـ: اسم المولود، تاريخ الولادة، وأي عبارات أو صور ترغب في إضافتها.",
+                link: "https://edu-forms.com/baby-besharahs"
+            },
+            "marriage-contracts": {
+                title: "تهنئة عقد قران",
+                description: "تهنئة عقد قران، تصميم عقد قران، كلمات عقد قران، عبارات وصور عقد قران، تهنئة عقد قران فارغة، تصميم تهنئة عقد قران.",
+                message: "لتصميم تهنئة عقد القران، يرجى تزويدي بـ: أسماء العروسين، تاريخ عقد القران، وأي عبارات تهنئة أو صور.",
+                link: "https://edu-forms.com/marriage-contracts"
+            }
+        };
+
+        function showServiceInfo() {
+            const select = document.getElementById('serviceSelect');
+            const subServiceContainer = document.getElementById('subServiceSelectorContainer');
+            const subServiceSelect = document.getElementById('subServiceSelect');
+            const contentDisplay = document.getElementById('contentDisplay');
+            const selectedValue = select.value;
+
+            // إخفاء القائمة الفرعية وإعادة تعيينها عند تغيير القائمة الرئيسية
+            subServiceContainer.style.display = 'none';
+            subServiceSelect.value = '';
+
+            if (selectedValue === '') {
+                displayContent(''); // عرض الرسالة الافتراضية
+                return;
+            }
+
+            if (selectedValue === 'other-certificates') {
+                subServiceContainer.style.display = 'block';
+                displayContent('other-certificates'); // عرض وصف "شهادات متنوعة"
+            } else {
+                displayContent(selectedValue);
+            }
+        }
+
+        function showSubServiceInfo() {
+            const select = document.getElementById('subServiceSelect');
+            const selectedValue = select.value;
+            displayContent(selectedValue);
+        }
+
+        function displayContent(serviceKey) {
+            const contentDisplay = document.getElementById('contentDisplay');
+            
+            if (serviceKey === '') {
+                contentDisplay.innerHTML = `
+                    <div class="default-message">
+                        مرحباً بك في منصة فريق فيصل الصوفي<br>
+                        يرجى اختيار الخدمة المطلوبة من القائمة أعلاه
+                    </div>
+                `;
+                activateContentDisplay(contentDisplay);
+                return;
+            }
+
+            const service = serviceData[serviceKey];
+            if (service) {
+                let requestMessageHTML = '';
+                
+                if (service.message && service.link) {
+                    requestMessageHTML = `
+                        <div class="request-message">
+                            <h4>رسالة طلب التفاصيل</h4>
+                            <p>${service.message}</p>
+                            <div class="button-group">
+                                <button class="copy-button" onclick="copyMessage(event, '${serviceKey}')">نسخ الرسالة</button>
+                                <a href="${service.link}" target="_blank" class="service-link">زيارة صفحة الخدمة</a>
+                            </div>
+                        </div>
+                        <div class="link-display">
+                            <div class="link-display-label">🔗 رابط الخدمة:</div>
+                            <div>${service.link}</div>
+                            <button class="copy-link-button" onclick="copyLink(event, '${service.link}')">نسخ الرابط</button>
+                        </div>
+                    `;
+                } else if (service.message) {
+                    requestMessageHTML = `
+                        <div class="service-description">
+                            <p>${service.message}</p>
+                            <button class="copy-button" onclick="copyMessage(event, '${serviceKey}')">نسخ الرسالة</button>
+                        </div>
+                    `;
+                }
+
+                contentDisplay.innerHTML = `
+                    <div class="service-info">
+                        <h3>📌 ${service.title}</h3>
+                        <div class="service-description">
+                            <p><strong>📖 وصف الخدمة:</strong></p>
+                            <p>${service.description}</p>
+                        </div>
+                        ${requestMessageHTML}
+                    </div>
+                `;
+                activateContentDisplay(contentDisplay);
+            }
+        }
+        
+        function activateContentDisplay(element) {
+            element.classList.remove('active');
+            setTimeout(() => {
+                element.classList.add('active');
+            }, 50);
+        }
+
+        function copyMessage(event, serviceKey) {
+            const service = serviceData[serviceKey];
+            if (service && service.message) {
+                navigator.clipboard.writeText(service.message).then(() => {
+                    const button = event.target;
+                    const originalText = button.innerHTML;
+                    button.classList.add('copied');
+                    button.innerHTML = '✅ تم النسخ بنجاح';
+                    
+                    setTimeout(() => {
+                        button.classList.remove('copied');
+                        button.innerHTML = originalText;
+                    }, 2000);
+                }).catch(err => {
+                    console.error('فشل في نسخ النص: ', err);
+                    alert('فشل في نسخ النص. يرجى المحاولة مرة أخرى.');
+                });
+            }
+        }
+
+        function copyLink(event, link) {
+            navigator.clipboard.writeText(link).then(() => {
+                const button = event.target;
+                const originalText = button.innerHTML;
+                button.classList.add('copied');
+                button.innerHTML = '✅ تم نسخ الرابط';
+                
+                setTimeout(() => {
+                    button.classList.remove('copied');
+                    button.innerHTML = originalText;
+                }, 2000);
+            }).catch(err => {
+                console.error('فشل في نسخ الرابط: ', err);
+                alert('فشل في نسخ الرابط. يرجى المحاولة مرة أخرى.');
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const contentDisplay = document.getElementById('contentDisplay');
+            contentDisplay.classList.add('active');
+        });
+    </script>
+</body>
+</html>
